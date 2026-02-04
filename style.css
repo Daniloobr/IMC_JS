@@ -1,0 +1,336 @@
+/* ===========================================
+   CSS - CALCULADORA IMC (Paleta Verde/Roxo)
+   Versão autonível e responsiva
+   =========================================== */
+
+/* 1. RESET & VARIÁVEIS DE CORES */
+:root {
+  --verde-citrico: #d3fc72;
+  --roxo: #553799;
+  --grafite: #5591b6;
+  --branco: #ffffff;
+  --preto: #000000;
+  --roxo-claro: #6a49b0;
+  --verde-escuro: #b8e04a;
+  --grafite-claro: #78b1d6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--roxo) 0%, #34206b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(15px, 4vw, 30px);
+  color: var(--branco);
+}
+
+/* 2. CONTAINER PRINCIPAL - DESIGN AUTONÍVEL */
+.container {
+  width: min(92vw, 520px);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: clamp(20px, 4vw, 28px);
+  box-shadow: 
+    0 25px 60px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(213, 252, 114, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  padding: clamp(30px, 6vw, 50px) clamp(25px, 5vw, 45px);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Efeito de brilho gradiente */
+.container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--verde-citrico) 0%, var(--grafite) 50%, var(--roxo-claro) 100%);
+  border-radius: 28px 28px 0 0;
+}
+
+/* 3. TÍTULO COM GRADIENTE */
+.title h1 {
+  font-size: clamp(1.75rem, 5vw, 2.2rem);
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--verde-citrico) 0%, var(--grafite-claro) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-align: center;
+  margin-bottom: clamp(30px, 6vw, 45px);
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  position: relative;
+  padding-bottom: clamp(12px, 3vw, 18px);
+}
+
+/* Linha decorativa gradiente */
+.title h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  width: 60%;
+  height: 3px;
+  background: linear-gradient(to right, transparent, var(--verde-citrico), var(--grafite), transparent);
+  border-radius: 3px;
+}
+
+/* 4. INPUTS AUTONÍVEIS */
+.input {
+  margin-bottom: clamp(22px, 5vw, 30px);
+}
+
+.input label {
+  display: block;
+  font-size: clamp(0.95rem, 3vw, 1.05rem);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: clamp(8px, 2vw, 12px);
+  letter-spacing: 0.3px;
+}
+
+.input input {
+  width: 100%;
+  padding: clamp(14px, 3.5vw, 18px) clamp(18px, 4vw, 22px);
+  font-size: clamp(1rem, 3vw, 1.1rem);
+  color: var(--branco);
+  background: rgba(255, 255, 255, 0.07);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: clamp(12px, 3vw, 16px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+}
+
+/* Placeholder estilizado */
+.input input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 400;
+}
+
+/* Estados dos inputs */
+.input input:focus {
+  border-color: var(--verde-citrico);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 
+    0 0 0 4px rgba(211, 252, 114, 0.15),
+    0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.input input:hover:not(:focus) {
+  border-color: rgba(211, 252, 114, 0.4);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 5. BOTÃO PRINCIPAL */
+.calcular {
+  width: 100%;
+  padding: clamp(17px, 4vw, 22px);
+  font-size: clamp(1.05rem, 3.5vw, 1.2rem);
+  font-weight: 700;
+  color: var(--preto);
+  background: linear-gradient(135deg, var(--verde-citrico) 0%, var(--verde-escuro) 100%);
+  border: none;
+  border-radius: clamp(12px, 3vw, 16px);
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 0.5px;
+  margin-top: clamp(8px, 2vw, 15px);
+  margin-bottom: clamp(25px, 5vw, 35px);
+  box-shadow: 
+    0 10px 30px rgba(211, 252, 114, 0.25),
+    0 0 0 1px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Efeito brilho no hover */
+.calcular::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s ease;
+  z-index: -1;
+}
+
+.calcular:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 15px 40px rgba(211, 252, 114, 0.4),
+    0 0 0 1px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, #e0ff8c 0%, #c5f04a 100%);
+}
+
+.calcular:hover::before {
+  left: 100%;
+}
+
+.calcular:active {
+  transform: translateY(-1px);
+  box-shadow: 
+    0 8px 25px rgba(211, 252, 114, 0.3),
+    0 0 0 1px rgba(0, 0, 0, 0.1);
+  transition: transform 0.1s ease;
+}
+
+/* 6. ÁREA DE RESULTADO */
+.resultado {
+  min-height: clamp(90px, 20vw, 120px);
+  padding: clamp(20px, 4vw, 28px);
+  background: rgba(85, 55, 153, 0.25);
+  border-radius: clamp(14px, 3vw, 18px);
+  border: 2px dashed rgba(211, 252, 114, 0.3);
+  font-size: clamp(1rem, 3vw, 1.1rem);
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease;
+  line-height: 1.6;
+}
+
+/* Estados da área de resultado */
+.resultado.vazio {
+  color: rgba(255, 255, 255, 0.6);
+  font-style: italic;
+  border-color: rgba(211, 252, 114, 0.15);
+}
+
+.resultado.com-resultado {
+  background: rgba(85, 55, 153, 0.4);
+  border: 2px solid rgba(211, 252, 114, 0.5);
+  color: var(--verde-citrico);
+  font-weight: 500;
+  text-align: left;
+  box-shadow: 0 0 20px rgba(211, 252, 114, 0.1);
+}
+
+/* 7. REMOVER SETINHAS DOS INPUTS NUMBER */
+/* Chrome, Safari, Edge, Opera */
+.input input[type="number"]::-webkit-outer-spin-button,
+.input input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+.input input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+/* Para garantir que não apareçam controles em nenhum navegador */
+.input input {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+/* 8. RESPONSIVIDADE AVANÇADA */
+@media (max-width: 768px) {
+  .container {
+    width: 94vw;
+    padding: clamp(25px, 5vw, 35px) clamp(20px, 4vw, 30px);
+  }
+  
+  .title h1 {
+    font-size: clamp(1.6rem, 6vw, 1.9rem);
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+  
+  .container {
+    width: 96vw;
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+  
+  .input {
+    margin-bottom: 20px;
+  }
+  
+  .input input, .calcular {
+    padding: 15px 16px;
+  }
+  
+  .resultado {
+    padding: 18px;
+    font-size: 0.95rem;
+  }
+}
+
+/* 9. ANIMAÇÕES E EFEITOS EXTRAS */
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(211, 252, 114, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(211, 252, 114, 0); }
+}
+
+.pulse-animation {
+  animation: pulse 2s infinite;
+}
+
+/* Melhorias de acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Foco visível para navegação por teclado */
+.calcular:focus-visible,
+.input input:focus-visible {
+  outline: 3px solid var(--verde-citrico);
+  outline-offset: 2px;
+}
+
+/* Suporte para modo escuro/claro do sistema */
+@media (prefers-color-scheme: light) {
+  body {
+    background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+  }
+  
+  .container {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(85, 55, 153, 0.15);
+  }
+  
+  .input label {
+    color: var(--roxo);
+  }
+  
+  .input input {
+    color: var(--preto);
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid rgba(85, 55, 153, 0.2);
+  }
+  
+  .input input::placeholder {
+    color: rgba(85, 55, 153, 0.5);
+  }
+}
